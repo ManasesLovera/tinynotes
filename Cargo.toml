@@ -1,0 +1,25 @@
+[package]
+name = "tinynotes"
+version = "0.1.0"
+edition = "2024"
+description = "A clean desktop note-taking app with live on-device speech-to-text powered by TinyASR and Iced"
+
+[dependencies]
+tinyasr = "0.1.0"
+iced = { version = "0.14.0", features = ["tokio", "svg", "canvas", "fira-sans"] }
+cpal = "0.18.2"
+reqwest = { version = "0.13.6" }
+flate2 = "1.2.0"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "7.0.0"
+
+[profile.dev.package.tinyasr]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
